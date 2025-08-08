@@ -1,0 +1,2939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Rents - Premium Real Estate Platform</title>
+    <meta name="description" content="Real Rents - Find your perfect property with our premium real estate listings. Houses, apartments, villas for rent and sale.">
+    <meta name="keywords" content="real estate, property rental, house for rent, apartment for sale, villa rental, Real Rents">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Light Theme */
+            --primary-color: #3b82f6;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --bg-tertiary: #f3f4f6;
+            --bg-card: #ffffff;
+            
+            --border-color: #e5e7eb;
+            --border-light: #f3f4f6;
+            
+            /* Glassmorphism */
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-bg-strong: rgba(255, 255, 255, 0.35);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --glass-backdrop: blur(20px);
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            
+            /* Typography */
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Poppins', sans-serif;
+            
+            /* Spacing */
+            --container-max: 1200px;
+            --section-padding: 5rem 0;
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            --border-radius-xl: 24px;
+            
+            /* Transitions */
+            --transition-fast: all 0.15s ease;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        [data-theme="dark"] {
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --bg-card: #1e293b;
+            
+            --border-color: #475569;
+            --border-light: #334155;
+            
+            --glass-bg: rgba(30, 41, 59, 0.25);
+            --glass-bg-strong: rgba(30, 41, 59, 0.35);
+            --glass-border: rgba(71, 85, 105, 0.18);
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+
+        .preloader-content {
+            text-align: center;
+            color: white;
+        }
+
+        .preloader-logo {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        .preloader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+
+        .preloader-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: var(--transition-smooth);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-backdrop);
+            -webkit-backdrop-filter: var(--glass-backdrop);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .nav-container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: var(--transition-smooth);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transition: var(--transition-smooth);
+            border-radius: 1px;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 0.6rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            backdrop-filter: var(--glass-backdrop);
+            font-size: 1.2rem;
+            width: 45px;
+            height: 45px;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            background: var(--glass-bg-strong);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-glass {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-backdrop);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+        }
+
+        .btn-glass:hover {
+            background: var(--glass-bg-strong);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 0.75rem;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            backdrop-filter: var(--glass-backdrop);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(30, 64, 175, 0.8)), 
+                        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(30, 64, 175, 0.2));
+            backdrop-filter: blur(1px);
+        }
+
+        .hero-content {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.4s both;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.6s both;
+            flex-wrap: wrap;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Search Section */
+        .search-section {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-backdrop);
+            -webkit-backdrop-filter: var(--glass-backdrop);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-xl);
+            padding: 2.5rem;
+            margin: -5rem auto 0;
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1.5rem;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .form-input, .form-select {
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Sections */
+        .section {
+            padding: var(--section-padding);
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-home.active {
+            display: block;
+        }
+
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* Property Cards */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .property-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-backdrop);
+            -webkit-backdrop-filter: var(--glass-backdrop);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-xl);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+        }
+
+        .property-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 280px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .property-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.1));
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--border-radius);
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-md);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .property-favorite {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--glass-bg);
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            backdrop-filter: var(--glass-backdrop);
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        .property-favorite:hover {
+            background: #ef4444;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .property-favorite.active {
+            background: #ef4444;
+            color: white;
+        }
+
+        .property-content {
+            padding: 2rem;
+        }
+
+        .property-price {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+        }
+
+        .property-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .property-location {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .property-features {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            flex-wrap: wrap;
+        }
+
+        .property-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: 500;
+        }
+
+        .view-more-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .view-more-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 1rem 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-backdrop);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .filter-tab.active,
+        .filter-tab:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            backdrop-filter: blur(5px);
+            padding: 2rem;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--border-radius-xl);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+            box-shadow: var(--shadow-xl);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition-fast);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close:hover {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        /* Auth Forms */
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-btn {
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--bg-card);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .social-btn.google {
+            color: #db4437;
+        }
+
+        .social-btn.facebook {
+            color: #4267b2;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .divider span {
+            background: var(--bg-card);
+            padding: 0 1.5rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-backdrop);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-xl);
+            padding: 2.5rem;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-textarea {
+            min-height: 140px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        /* Property Detail Modal */
+        .property-detail-modal .modal-content {
+            max-width: 900px;
+        }
+
+        .property-detail-image {
+            width: 100%;
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .property-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .property-detail-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            transition: var(--transition-smooth);
+        }
+
+        .property-detail-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .property-detail-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .property-detail-label {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            padding: 4rem 0 2rem;
+            margin-top: 6rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            text-decoration: none;
+            transition: var(--transition-fast);
+            font-weight: 400;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Cookie Consent */
+        .cookie-consent {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-backdrop);
+            border-top: 1px solid var(--glass-border);
+            padding: 1.5rem 2rem;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .cookie-consent.show {
+            display: flex;
+        }
+
+        .cookie-text {
+            flex: 1;
+            margin-right: 2rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .cookie-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* OnClick Ad Overlay */
+        .onclick-ad-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10001;
+            backdrop-filter: blur(10px);
+        }
+
+        .onclick-ad-overlay.show {
+            display: flex;
+        }
+
+        .ad-content {
+            background: white;
+            padding: 3rem;
+            border-radius: var(--border-radius-xl);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        .ad-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ad-timer {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* About Page Styles */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin: 3rem 0;
+        }
+
+        .about-image {
+            height: 450px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--border-radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-backdrop);
+            border-radius: var(--border-radius-xl);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition-smooth);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-family: var(--font-display);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Contact Page Styles */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-backdrop);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--glass-border);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-details p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Privacy Policy Styles */
+        .privacy-content {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .privacy-content h3 {
+            color: var(--text-primary);
+            margin: 2rem 0 1rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .privacy-content p {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--bg-card);
+                flex-direction: column;
+                justify-content: center;
+                transition: var(--transition-smooth);
+                box-shadow: var(--shadow-xl);
+                backdrop-filter: var(--glass-backdrop);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .cookie-consent {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .cookie-text {
+                margin-right: 0;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .modal-content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .modal-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .search-section {
+                padding: 2rem;
+                margin: -3rem 1rem 0;
+            }
+
+            .property-card {
+                margin: 0 -0.5rem;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading States */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+            position: relative;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 25px;
+            height: 25px;
+            margin: -12.5px 0 0 -12.5px;
+            border: 3px solid var(--primary-color);
+            border-top: 3px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .hidden { display: none; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .gap-1 { gap: 0.5rem; }
+        .gap-2 { gap: 1rem; }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-up {
+            animation: slideInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">Real Rents</div>
+            <div class="preloader-spinner"></div>
+            <div class="preloader-text">Loading Premium Properties...</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showSection('home')">
+                <div class="logo-icon">RR</div>
+                Real Rents
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link active" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('listings')">Listings</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('about')">About</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('contact')">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <a href="#" class="btn-secondary" onclick="showAuthModal('login')">Login</a>
+                <a href="#" class="btn-primary" onclick="showAuthModal('signup')">Sign Up</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section class="section section-home active" id="home">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Find Your Perfect Property</h1>
+                <p class="hero-subtitle">Discover premium real estate opportunities with our curated collection of luxury homes, apartments, and commercial properties for rent and sale.</p>
+                <div class="hero-cta">
+                    <a href="#" class="btn-primary" onclick="showSection('listings')">Browse Properties</a>
+                    <a href="#" class="btn-glass" onclick="showSection('contact')">Contact Agent</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-form">
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-input" id="searchLocation" placeholder="Enter city or area">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Property Type</label>
+                        <select class="form-select" id="searchType">
+                            <option value="">All Types</option>
+                            <option value="House">House</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="Villa">Villa</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" onclick="searchProperties()">Search</button>
+                </div>
+            </div>
+
+            <!-- Fullscreen Ad Placeholder -->
+            <!-- Fullscreen Ad Here -->
+
+            <!-- Featured Properties -->
+            <div class="section-header">
+                <h2 class="section-title">Featured Properties</h2>
+                <p class="section-subtitle">Handpicked premium properties that offer exceptional value and luxury living experiences</p>
+            </div>
+
+            <div class="properties-grid" id="featuredProperties">
+                <!-- Featured properties will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Listings Section -->
+    <section class="section" id="listings">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">All Properties</h2>
+                <p class="section-subtitle">Browse our complete collection of premium real estate listings</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <div class="filter-tab active" onclick="filterProperties('all')">All Properties</div>
+                <div class="filter-tab" onclick="filterProperties('Rent')">For Rent</div>
+                <div class="filter-tab" onclick="filterProperties('Sale')">For Sale</div>
+                <div class="filter-tab" onclick="filterProperties('House')">Houses</div>
+                <div class="filter-tab" onclick="filterProperties('Apartment')">Apartments</div>
+                <div class="filter-tab" onclick="filterProperties('Villa')">Villas</div>
+            </div>
+
+            <div class="properties-grid" id="allProperties">
+                <!-- All properties will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Real Rents</h2>
+                <p class="section-subtitle">Your trusted partner in premium real estate since 2015</p>
+            </div>
+
+            <div class="about-grid">
+                <div>
+                    <h3 style="font-size: 2.2rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--text-primary); font-family: var(--font-display);">Excellence in Real Estate</h3>
+                    <p style="margin-bottom: 1.5rem; color: var(--text-secondary); line-height: 1.8; font-size: 1.1rem;">With nearly a decade of experience in the luxury real estate market, Real Rents has established itself as the premier destination for discerning buyers, sellers, and renters.</p>
+                    <p style="margin-bottom: 1.5rem; color: var(--text-secondary); line-height: 1.8; font-size: 1.1rem;">Our team of certified real estate professionals combines deep market knowledge with cutting-edge technology to deliver exceptional results for our clients across residential and commercial properties.</p>
+                    <p style="margin-bottom: 2rem; color: var(--text-secondary); line-height: 1.8; font-size: 1.1rem;">Whether you're looking for your dream home, a lucrative investment opportunity, or need to sell your property, we provide personalized service that exceeds expectations.</p>
+                    <a href="#" class="btn-primary" onclick="showSection('contact')">Get In Touch</a>
+                </div>
+                <div class="about-image">
+                    🏢
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">750+</div>
+                    <div class="stat-label">Properties Sold</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1500+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">9+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">99%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-subtitle">Get in touch with our expert team for personalized real estate solutions</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--text-primary);">Send us a Message</h3>
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                        <div class="form-row mb-2">
+                            <div class="form-group">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-input" required>
+                            </div>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" required>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-input">
+                        </div>
+                        <div class="form-group mb-2">
+                            <label class="form-label">Subject</label>
+                            <select class="form-select" required>
+                                <option value="">Select Subject</option>
+                                <option value="buying">Buying Property</option>
+                                <option value="selling">Selling Property</option>
+                                <option value="renting">Renting Property</option>
+                                <option value="general">General Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-input form-textarea" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Address</h4>
+                            <p>456 Real Estate Avenue<br>Premium District, City 12345</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+1 (555) 123-RENT<br>+1 (555) 456-REAL</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>info@realrents.com<br>support@realrents.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-details">
+                            <h4>Hours</h4>
+                            <p>Mon-Fri: 9:00 AM - 7:00 PM<br>Sat-Sun: 10:00 AM - 5:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy Policy Section -->
+    <section class="section" id="privacy">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Privacy Policy</h2>
+                <p class="section-subtitle">How we collect, use, and protect your information</p>
+            </div>
+
+            <div class="privacy-content">
+                <p><strong>Last updated:</strong> December 2024</p>
+                
+                <h3>Information We Collect</h3>
+                <p>We collect information you provide directly to us, such as when you create an account, contact us, use our services, or communicate with us. This may include your name, email address, phone number, and property preferences.</p>
+                
+                <h3>How We Use Your Information</h3>
+                <p>We use the information we collect to provide, maintain, and improve our services, process transactions, send you technical notices and support messages, and communicate with you about products, services, and promotional offers.</p>
+                
+                <h3>Information Sharing and Disclosure</h3>
+                <p>We do not sell, trade, or otherwise transfer your personal information to third parties without your consent, except as described in this policy. We may share your information with trusted partners who assist us in operating our website and conducting our business.</p>
+                
+                <h3>Data Security</h3>
+                <p>We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the internet is 100% secure.</p>
+                
+                <h3>Cookies and Tracking</h3>
+                <p>We use cookies and similar tracking technologies to enhance your browsing experience, analyze site traffic, and understand where our visitors are coming from. You can control cookies through your browser settings.</p>
+                
+                <h3>Your Rights</h3>
+                <p>You have the right to access, update, or delete your personal information. You may also opt out of certain communications from us. To exercise these rights, please contact us using the information provided below.</p>
+                
+                <h3>Contact Us</h3>
+                <p>If you have any questions about this Privacy Policy, please contact us at privacy@realrents.com or call us at +1 (555) 123-RENT.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
+            <h2 class="modal-title" id="authTitle">Welcome Back</h2>
+            
+            <form class="auth-form" id="authForm" onsubmit="handleAuthSubmit(event)">
+                <div class="social-login">
+                    <button type="button" class="social-btn google" onclick="handleSocialLogin('google')">
+                        <span>🔍</span> Continue with Google
+                    </button>
+                    <button type="button" class="social-btn facebook" onclick="handleSocialLogin('facebook')">
+                        <span>📘</span> Continue with Facebook
+                    </button>
+                </div>
+                
+                <div class="divider">
+                    <span>or</span>
+                </div>
+                
+                <div class="form-group" id="nameGroup" style="display: none;">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="fullName">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="password" required>
+                </div>
+                
+                <div class="form-group" id="confirmPasswordGroup" style="display: none;">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-input" id="confirmPassword">
+                </div>
+                
+                <button type="submit" class="btn-primary" style="width: 100%;" id="authSubmitBtn">Sign In</button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary);">
+                <span id="authSwitchText">Don't have an account?</span>
+                <a href="#" style="color: var(--primary-color); text-decoration: none; font-weight: 600;" id="authSwitchLink" onclick="switchAuthMode()">Sign up</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Detail Modal -->
+    <div class="modal property-detail-modal" id="propertyModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('propertyModal')">&times;</button>
+            <div id="propertyDetails">
+                <!-- Property details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- OnClick Ad Overlay -->
+    <div class="onclick-ad-overlay" id="onclickAdOverlay">
+        <div class="ad-content">
+            <div class="ad-timer" id="adTimer">3</div>
+            <button class="ad-close" onclick="closeOnClickAd()" style="display: none;" id="adCloseBtn">&times;</button>
+            <h3 style="margin-bottom: 1.5rem; color: #333; font-size: 1.8rem;">Advertisement</h3>
+            <div style="height: 250px; background: linear-gradient(135deg, #f3f4f6, #e5e7eb); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 4rem;">
+                📢
+            </div>
+            <p style="color: #666; margin-bottom: 2rem; font-size: 1.1rem;">Premium Advertisement Space</p>
+            <!-- OnClick Ad Placeholder -->
+            <div id="adRedirectBtn" style="display: none;">
+                <button class="btn-primary" onclick="redirectToAd()">Continue to Property</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Consent -->
+    <div class="cookie-consent" id="cookieConsent">
+        <div class="cookie-text">
+            We use cookies to enhance your browsing experience and provide personalized content. By continuing to use our site, you agree to our use of cookies.
+            <a href="#" onclick="showSection('privacy')" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Learn more</a>
+        </div>
+        <div class="cookie-actions">
+            <button class="btn-secondary" onclick="declineCookies()">Decline</button>
+            <button class="btn-primary" onclick="acceptCookies()">Accept</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Real Rents</h3>
+                    <p>Your trusted partner in premium real estate. We specialize in luxury homes, apartments, villas, and commercial properties for rent and sale.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                        <div style="width: 45px; height: 45px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; transition: var(--transition-smooth);">📘</div>
+                        <div style="width: 45px; height: 45px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; transition: var(--transition-smooth);">📷</div>
+                        <div style="width: 45px; height: 45px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; transition: var(--transition-smooth);">🐦</div>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="#" onclick="showSection('home')">Home</a>
+                        <a href="#" onclick="showSection('listings')">Properties</a>
+                        <a href="#" onclick="showSection('about')">About Us</a>
+                        <a href="#" onclick="showSection('contact')">Contact</a>
+                        <a href="#" onclick="showAuthModal('login')">Login</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <div class="footer-links">
+                        <a href="#">Property Sales</a>
+                        <a href="#">Property Rentals</a>
+                        <a href="#">Property Management</a>
+                        <a href="#">Investment Consulting</a>
+                        <a href="#">Market Analysis</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <div class="footer-links">
+                        <a href="#" onclick="showSection('privacy')">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Policy</a>
+                        <a href="#">Disclaimer</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Real Rents. All rights reserved. | Licensed Real Estate Broker</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Property Data (50+ properties)
+        const properties = [
+            {
+                id: 1,
+                title: "Luxury Downtown Penthouse",
+                price: "$3,200/month",
+                location: "Manhattan, NY",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 3,
+                bathrooms: 2,
+                sqft: 2100,
+                image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Stunning penthouse with panoramic city views, modern amenities, and premium finishes throughout."
+            },
+            {
+                id: 2,
+                title: "Modern Villa with Pool",
+                price: "$1,850,000",
+                location: "Beverly Hills, CA",
+                category: "Villa",
+                type: "Sale",
+                bedrooms: 5,
+                bathrooms: 4,
+                sqft: 4500,
+                image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Contemporary villa featuring an infinity pool, gourmet kitchen, and beautifully landscaped gardens."
+            },
+            {
+                id: 3,
+                title: "Cozy Studio Apartment",
+                price: "$2,800/month",
+                location: "Seattle, WA",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 1,
+                bathrooms: 1,
+                sqft: 850,
+                image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Stylish studio in the heart of downtown with modern amenities and city views."
+            },
+            {
+                id: 4,
+                title: "Family House Suburban",
+                price: "$750,000",
+                location: "Austin, TX",
+                category: "House",
+                type: "Sale",
+                bedrooms: 4,
+                bathrooms: 3,
+                sqft: 2800,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Perfect family home with spacious rooms, large backyard, and excellent school district."
+            },
+            {
+                id: 5,
+                title: "Beachfront Condo",
+                price: "$1,200,000",
+                location: "Miami, FL",
+                category: "Apartment",
+                type: "Sale",
+                bedrooms: 3,
+                bathrooms: 2,
+                sqft: 1800,
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Oceanfront condominium with direct beach access and breathtaking sunset views."
+            },
+            {
+                id: 6,
+                title: "Mountain Retreat Villa",
+                price: "$2,200,000",
+                location: "Aspen, CO",
+                category: "Villa",
+                type: "Sale",
+                bedrooms: 6,
+                bathrooms: 5,
+                sqft: 5200,
+                image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Luxury mountain villa with ski-in/ski-out access and panoramic mountain views."
+            },
+            {
+                id: 7,
+                title: "Urban Loft Space",
+                price: "$3,100/month",
+                location: "Portland, OR",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 2,
+                bathrooms: 1,
+                sqft: 1200,
+                image: "https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Industrial loft with exposed brick, high ceilings, and modern fixtures."
+            },
+            {
+                id: 8,
+                title: "Suburban Family Home",
+                price: "$650,000",
+                location: "Phoenix, AZ",
+                category: "House",
+                type: "Sale",
+                bedrooms: 4,
+                bathrooms: 2,
+                sqft: 2400,
+                image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Spacious family home with desert landscaping and energy-efficient features."
+            },
+            {
+                id: 9,
+                title: "Historic Townhouse",
+                price: "$1,450,000",
+                location: "Boston, MA",
+                category: "House",
+                type: "Sale",
+                bedrooms: 3,
+                bathrooms: 3,
+                sqft: 2200,
+                image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Beautifully restored Victorian townhouse with original architectural details."
+            },
+            {
+                id: 10,
+                title: "Luxury High-Rise Apartment",
+                price: "$4,200/month",
+                location: "San Francisco, CA",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 2,
+                bathrooms: 2,
+                sqft: 1400,
+                image: "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Premium apartment with bay views, concierge service, and rooftop amenities."
+            },
+            {
+                id: 11,
+                title: "Country Estate Villa",
+                price: "$3,200,000",
+                location: "Napa Valley, CA",
+                category: "Villa",
+                type: "Sale",
+                bedrooms: 7,
+                bathrooms: 6,
+                sqft: 6500,
+                image: "https://images.unsplash.com/photo-1600566753151-384129cf4e3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Magnificent estate with vineyard views, wine cellar, and guest house."
+            },
+            {
+                id: 12,
+                title: "Modern Studio Downtown",
+                price: "$2,200/month",
+                location: "Denver, CO",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 1,
+                bathrooms: 1,
+                sqft: 750,
+                image: "https://images.unsplash.com/photo-1600607688960-e095ff8d5c6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Sleek studio with mountain views and access to building amenities."
+            },
+            {
+                id: 13,
+                title: "Waterfront House",
+                price: "$1,950,000",
+                location: "Lake Tahoe, CA",
+                category: "House",
+                type: "Sale",
+                bedrooms: 4,
+                bathrooms: 3,
+                sqft: 3200,
+                image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Stunning lakefront property with private dock and panoramic water views."
+            },
+            {
+                id: 14,
+                title: "Garden Apartment",
+                price: "$2,600/month",
+                location: "Nashville, TN",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 2,
+                bathrooms: 1,
+                sqft: 1100,
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Charming apartment with private garden and updated kitchen."
+            },
+            {
+                id: 15,
+                title: "Executive Villa",
+                price: "$2,800,000",
+                location: "Scottsdale, AZ",
+                category: "Villa",
+                type: "Sale",
+                bedrooms: 5,
+                bathrooms: 4,
+                sqft: 4200,
+                image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Luxury desert villa with golf course views and resort-style amenities."
+            },
+            {
+                id: 16,
+                title: "City Center Condo",
+                price: "$850,000",
+                location: "Atlanta, GA",
+                category: "Apartment",
+                type: "Sale",
+                bedrooms: 2,
+                bathrooms: 2,
+                sqft: 1300,
+                image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Modern condo in the heart of Atlanta with skyline views."
+            },
+            {
+                id: 17,
+                title: "Ranch Style House",
+                price: "$580,000",
+                location: "Dallas, TX",
+                category: "House",
+                type: "Sale",
+                bedrooms: 3,
+                bathrooms: 2,
+                sqft: 2000,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Classic ranch home with open floor plan and large backyard."
+            },
+            {
+                id: 18,
+                title: "Penthouse Suite",
+                price: "$6,500/month",
+                location: "New York, NY",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 3,
+                bathrooms: 3,
+                sqft: 2200,
+                image: "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Luxury penthouse with terrace and Central Park views."
+            },
+            {
+                id: 19,
+                title: "Mediterranean Villa",
+                price: "$3,500,000",
+                location: "San Diego, CA",
+                category: "Villa",
+                type: "Sale",
+                bedrooms: 6,
+                bathrooms: 5,
+                sqft: 5500,
+                image: "https://images.unsplash.com/photo-1600566753151-384129cf4e3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Stunning Mediterranean-style villa with ocean views and pool."
+            },
+            {
+                id: 20,
+                title: "Loft Apartment",
+                price: "$3,400/month",
+                location: "Minneapolis, MN",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 2,
+                bathrooms: 1,
+                sqft: 1500,
+                image: "https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Converted warehouse loft with exposed beams and brick walls."
+            },
+            {
+                id: 21,
+                title: "Colonial House",
+                price: "$720,000",
+                location: "Richmond, VA",
+                category: "House",
+                type: "Sale",
+                bedrooms: 4,
+                bathrooms: 3,
+                sqft: 2600,
+                image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Traditional colonial home with hardwood floors and fireplace."
+            },
+            {
+                id: 22,
+                title: "Luxury Condo",
+                price: "$1,100,000",
+                location: "Tampa, FL",
+                category: "Apartment",
+                type: "Sale",
+                bedrooms: 3,
+                bathrooms: 2,
+                sqft: 1600,
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Waterfront condo with marina views and resort amenities."
+            },
+            {
+                id: 23,
+                title: "Mountain Cabin",
+                price: "$950,000",
+                location: "Park City, UT",
+                category: "House",
+                type: "Sale",
+                bedrooms: 3,
+                bathrooms: 2,
+                sqft: 1800,
+                image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Cozy mountain cabin with ski access and rustic charm."
+            },
+            {
+                id: 24,
+                title: "Urban Apartment",
+                price: "$2,700/month",
+                location: "Salt Lake City, UT",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 2,
+                bathrooms: 2,
+                sqft: 1200,
+                image: "https://images.unsplash.com/photo-1600607688960-e095ff8d5c6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Modern apartment in downtown with mountain views."
+            },
+            {
+                id: 25,
+                title: "Estate Villa",
+                price: "$4,200,000",
+                location: "Martha's Vineyard, MA",
+                category: "Villa",
+                type: "Sale",
+                bedrooms: 8,
+                bathrooms: 7,
+                sqft: 7200,
+                image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Magnificent estate with private beach and guest quarters."
+            },
+            {
+                id: 26,
+                title: "Craftsman House",
+                price: "$680,000",
+                location: "Portland, OR",
+                category: "House",
+                type: "Sale",
+                bedrooms: 3,
+                bathrooms: 2,
+                sqft: 2100,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Beautiful craftsman home with original details and modern updates."
+            },
+            {
+                id: 27,
+                title: "High-Rise Condo",
+                price: "$1,350,000",
+                location: "Charlotte, NC",
+                category: "Apartment",
+                type: "Sale",
+                bedrooms: 2,
+                bathrooms: 2,
+                sqft: 1400,
+                image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Luxury high-rise condo with city views and premium amenities."
+            },
+            {
+                id: 28,
+                title: "Garden Villa",
+                price: "$2,100,000",
+                location: "Savannah, GA",
+                category: "Villa",
+                type: "Sale",
+                bedrooms: 4,
+                bathrooms: 3,
+                sqft: 3500,
+                image: "https://images.unsplash.com/photo-1600566753151-384129cf4e3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Historic villa with beautiful gardens and period features."
+            },
+            {
+                id: 29,
+                title: "Studio Loft",
+                price: "$1,900/month",
+                location: "Kansas City, MO",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 1,
+                bathrooms: 1,
+                sqft: 800,
+                image: "https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Artistic loft space in converted warehouse district."
+            },
+            {
+                id: 30,
+                title: "Suburban House",
+                price: "$520,000",
+                location: "Oklahoma City, OK",
+                category: "House",
+                type: "Sale",
+                bedrooms: 4,
+                bathrooms: 2,
+                sqft: 2200,
+                image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Family-friendly home in quiet neighborhood with good schools."
+            },
+            {
+                id: 31,
+                title: "Luxury Apartment",
+                price: "$4,100/month",
+                location: "Washington, DC",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 2,
+                bathrooms: 2,
+                sqft: 1300,
+                image: "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Upscale apartment near monuments with concierge service."
+            },
+            {
+                id: 32,
+                title: "Beach Villa",
+                price: "$3,800,000",
+                location: "Malibu, CA",
+                category: "Villa",
+                type: "Sale",
+                bedrooms: 5,
+                bathrooms: 4,
+                sqft: 4800,
+                image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Oceanfront villa with private beach access and infinity pool."
+            },
+            {
+                id: 33,
+                title: "Tudor House",
+                price: "$890,000",
+                location: "Milwaukee, WI",
+                category: "House",
+                type: "Sale",
+                bedrooms: 4,
+                bathrooms: 3,
+                sqft: 2800,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Charming Tudor-style home with original architectural details."
+            },
+            {
+                id: 34,
+                title: "Downtown Loft",
+                price: "$3,200/month",
+                location: "Indianapolis, IN",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 2,
+                bathrooms: 1,
+                sqft: 1400,
+                image: "https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Trendy loft in arts district with exposed brick and high ceilings."
+            },
+            {
+                id: 35,
+                title: "Luxury Villa",
+                price: "$2,950,000",
+                location: "Charleston, SC",
+                category: "Villa",
+                type: "Sale",
+                bedrooms: 5,
+                bathrooms: 4,
+                sqft: 4200,
+                image: "https://images.unsplash.com/photo-1600566753151-384129cf4e3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Historic villa in downtown Charleston with carriage house."
+            },
+            {
+                id: 36,
+                title: "Modern Condo",
+                price: "$2,300/month",
+                location: "Columbus, OH",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 2,
+                bathrooms: 2,
+                sqft: 1100,
+                image: "https://images.unsplash.com/photo-1600607688960-e095ff8d5c6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Contemporary condo with modern amenities and city views."
+            },
+            {
+                id: 37,
+                title: "Victorian House",
+                price: "$780,000",
+                location: "San Antonio, TX",
+                category: "House",
+                type: "Sale",
+                bedrooms: 3,
+                bathrooms: 2,
+                sqft: 2400,
+                image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Restored Victorian home with period details and modern conveniences."
+            },
+            {
+                id: 38,
+                title: "Penthouse Apartment",
+                price: "$1,850,000",
+                location: "Philadelphia, PA",
+                category: "Apartment",
+                type: "Sale",
+                bedrooms: 3,
+                bathrooms: 3,
+                sqft: 2000,
+                image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Luxury penthouse with panoramic city views and rooftop terrace."
+            },
+            {
+                id: 39,
+                title: "Country Villa",
+                price: "$1,650,000",
+                location: "Nashville, TN",
+                category: "Villa",
+                type: "Sale",
+                bedrooms: 4,
+                bathrooms: 3,
+                sqft: 3200,
+                image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Country villa on 5 acres with horse stables and pond."
+            },
+            {
+                id: 40,
+                title: "City Apartment",
+                price: "$2,100/month",
+                location: "Louisville, KY",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 1,
+                bathrooms: 1,
+                sqft: 900,
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Convenient city apartment near downtown attractions."
+            },
+            {
+                id: 41,
+                title: "Ranch House",
+                price: "$620,000",
+                location: "Albuquerque, NM",
+                category: "House",
+                type: "Sale",
+                bedrooms: 3,
+                bathrooms: 2,
+                sqft: 2000,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Adobe-style ranch home with mountain views and courtyard."
+            },
+            {
+                id: 42,
+                title: "Riverside Apartment",
+                price: "$2,900/month",
+                location: "Jacksonville, FL",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 2,
+                bathrooms: 2,
+                sqft: 1250,
+                image: "https://images.unsplash.com/photo-1600607688960-e095ff8d5c6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Modern apartment with river views and waterfront access."
+            },
+            {
+                id: 43,
+                title: "Hillside Villa",
+                price: "$2,750,000",
+                location: "Los Angeles, CA",
+                category: "Villa",
+                type: "Sale",
+                bedrooms: 5,
+                bathrooms: 4,
+                sqft: 4100,
+                image: "https://images.unsplash.com/photo-1600566753151-384129cf4e3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Contemporary hillside villa with city and ocean views."
+            },
+            {
+                id: 44,
+                title: "Cottage House",
+                price: "$480,000",
+                location: "Asheville, NC",
+                category: "House",
+                type: "Sale",
+                bedrooms: 2,
+                bathrooms: 2,
+                sqft: 1600,
+                image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Charming cottage in the mountains with cozy fireplace."
+            },
+            {
+                id: 45,
+                title: "Skyline Apartment",
+                price: "$3,800/month",
+                location: "Chicago, IL",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 2,
+                bathrooms: 2,
+                sqft: 1350,
+                image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "High-rise apartment with stunning skyline views and amenities."
+            },
+            {
+                id: 46,
+                title: "Lakefront Villa",
+                price: "$3,100,000",
+                location: "Lake Geneva, WI",
+                category: "Villa",
+                type: "Sale",
+                bedrooms: 6,
+                bathrooms: 5,
+                sqft: 5000,
+                image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Luxury lakefront villa with private pier and boat house."
+            },
+            {
+                id: 47,
+                title: "Bungalow House",
+                price: "$590,000",
+                location: "Tucson, AZ",
+                category: "House",
+                type: "Sale",
+                bedrooms: 3,
+                bathrooms: 2,
+                sqft: 1900,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Desert bungalow with southwestern charm and mountain views."
+            },
+            {
+                id: 48,
+                title: "Marina Apartment",
+                price: "$3,600/month",
+                location: "San Diego, CA",
+                category: "Apartment",
+                type: "Rent",
+                bedrooms: 2,
+                bathrooms: 2,
+                sqft: 1300,
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Waterfront apartment with marina views and yacht club access."
+            },
+            {
+                id: 49,
+                title: "Estate Villa",
+                price: "$4,500,000",
+                location: "Greenwich, CT",
+                category: "Villa",
+                type: "Sale",
+                bedrooms: 7,
+                bathrooms: 6,
+                sqft: 6200,
+                image: "https://images.unsplash.com/photo-1600566753151-384129cf4e3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Grand estate villa with tennis court and guest house."
+            },
+            {
+                id: 50,
+                title: "Modern Townhouse",
+                price: "$820,000",
+                location: "Baltimore, MD",
+                category: "House",
+                type: "Sale",
+                bedrooms: 3,
+                bathrooms: 3,
+                sqft: 2300,
+                image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                description: "Contemporary townhouse with rooftop deck and garage."
+            }
+        ];
+
+        // Global variables
+        let currentTheme = 'light';
+        let currentAuthMode = 'login';
+        let filteredProperties = [...properties];
+        let currentFilter = 'all';
+        let pendingPropertyId = null;
+        let adTimer = null;
+
+        // Initialize the website
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide preloader after 3 seconds
+            setTimeout(() => {
+                document.getElementById('preloader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('preloader').style.display = 'none';
+                }, 500);
+            }, 3000);
+
+            // Load properties
+            loadFeaturedProperties();
+            loadAllProperties();
+
+            // Show cookie consent after 2 seconds
+            setTimeout(() => {
+                if (!localStorage.getItem('cookieConsent')) {
+                    document.getElementById('cookieConsent').classList.add('show');
+                }
+            }, 2000);
+
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                toggleTheme();
+            }
+
+            // Load saved properties from localStorage
+            loadSavedProperties();
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+
+            // Update nav links
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Find and activate the corresponding nav link
+            const activeLink = document.querySelector(`[onclick="showSection('${sectionName}')"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // Close mobile menu
+            document.getElementById('navMenu').classList.remove('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (currentTheme === 'light') {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+                currentTheme = 'dark';
+            } else {
+                body.removeAttribute('data-theme');
+                themeIcon.textContent = '🌙';
+                currentTheme = 'light';
+            }
+            
+            localStorage.setItem('theme', currentTheme);
+        }
+
+        // Property functions
+        function loadFeaturedProperties() {
+            const container = document.getElementById('featuredProperties');
+            const featured = properties.slice(0, 6); // Show first 6 as featured
+            container.innerHTML = featured.map(property => createPropertyCard(property)).join('');
+        }
+
+        function loadAllProperties() {
+            const container = document.getElementById('allProperties');
+            container.innerHTML = filteredProperties.map(property => createPropertyCard(property)).join('');
+        }
+
+        function createPropertyCard(property) {
+            const isFavorite = isPropertyFavorite(property.id);
+            return `
+                <div class="property-card" onclick="showOnClickAd(${property.id})">
+                    <div class="property-image" style="background-image: url('${property.image}');">
+                        <div class="property-badge">${property.type}</div>
+                        <button class="property-favorite ${isFavorite ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavorite(${property.id})" title="Add to favorites">
+                            ${isFavorite ? '♥' : '♡'}
+                        </button>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">${property.price}</div>
+                        <div class="property-title">${property.title}</div>
+                        <div class="property-location">📍 ${property.location}</div>
+                        <div class="property-features">
+                            ${property.bedrooms > 0 ? `<div class="property-feature">🛏️ ${property.bedrooms} bed</div>` : ''}
+                            <div class="property-feature">🚿 ${property.bathrooms} bath</div>
+                            <div class="property-feature">📐 ${property.sqft} sqft</div>
+                        </div>
+                        <button class="view-more-btn" onclick="event.stopPropagation(); showOnClickAd(${property.id})">View Details</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterProperties(category) {
+            currentFilter = category;
+            
+            // Update active tab
+            const tabs = document.querySelectorAll('.filter-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter properties
+            if (category === 'all') {
+                filteredProperties = [...properties];
+            } else {
+                filteredProperties = properties.filter(property => 
+                    property.category === category || property.type === category
+                );
+            }
+            
+            loadAllProperties();
+        }
+
+        function searchProperties() {
+            const location = document.getElementById('searchLocation').value.toLowerCase();
+            const type = document.getElementById('searchType').value;
+            
+            filteredProperties = properties.filter(property => {
+                const matchesLocation = !location || property.location.toLowerCase().includes(location) || property.title.toLowerCase().includes(location);
+                const matchesType = !type || property.category === type;
+                return matchesLocation && matchesType;
+            });
+            
+            showSection('listings');
+            loadAllProperties();
+        }
+
+        // Favorites system using localStorage
+        function toggleFavorite(propertyId) {
+            let favorites = JSON.parse(localStorage.getItem('realRentsFavorites') || '[]');
+            
+            if (favorites.includes(propertyId)) {
+                favorites = favorites.filter(id => id !== propertyId);
+            } else {
+                favorites.push(propertyId);
+            }
+            
+            localStorage.setItem('realRentsFavorites', JSON.stringify(favorites));
+            
+            // Update the UI
+            loadFeaturedProperties();
+            loadAllProperties();
+        }
+
+        function isPropertyFavorite(propertyId) {
+            const favorites = JSON.parse(localStorage.getItem('realRentsFavorites') || '[]');
+            return favorites.includes(propertyId);
+        }
+
+        // Save properties to localStorage
+        function savePropertiesToStorage() {
+            localStorage.setItem('realRentsProperties', JSON.stringify(properties));
+        }
+
+        function loadSavedProperties() {
+            const saved = localStorage.getItem('realRentsProperties');
+            if (saved) {
+                // Properties are already loaded from the script, this is just for demo
+                console.log('Properties loaded from localStorage simulation');
+            }
+            savePropertiesToStorage(); // Save current properties
+        }
+
+        // OnClick Ad System
+        function showOnClickAd(propertyId) {
+            pendingPropertyId = propertyId;
+            const overlay = document.getElementById('onclickAdOverlay');
+            const timer = document.getElementById('adTimer');
+            const closeBtn = document.getElementById('adCloseBtn');
+            const redirectBtn = document.getElementById('adRedirectBtn');
+            
+            overlay.classList.add('show');
+            closeBtn.style.display = 'none';
+            redirectBtn.style.display = 'none';
+            
+            let countdown = 3;
+            timer.textContent = countdown;
+            
+            adTimer = setInterval(() => {
+                countdown--;
+                timer.textContent = countdown;
+                
+                if (countdown <= 0) {
+                    clearInterval(adTimer);
+                    closeBtn.style.display = 'flex';
+                    redirectBtn.style.display = 'block';
+                    timer.style.display = 'none';
+                }
+            }, 1000);
+        }
+
+        function closeOnClickAd() {
+            const overlay = document.getElementById('onclickAdOverlay');
+            overlay.classList.remove('show');
+            
+            if (adTimer) {
+                clearInterval(adTimer);
+            }
+            
+            // Reset timer display
+            const timer = document.getElementById('adTimer');
+            const closeBtn = document.getElementById('adCloseBtn');
+            const redirectBtn = document.getElementById('adRedirectBtn');
+            
+            timer.style.display = 'block';
+            timer.textContent = '3';
+            closeBtn.style.display = 'none';
+            redirectBtn.style.display = 'none';
+            
+            // Show property details after ad
+            if (pendingPropertyId) {
+                setTimeout(() => {
+                    showPropertyDetails(pendingPropertyId);
+                    pendingPropertyId = null;
+                }, 300);
+            }
+        }
+
+        function redirectToAd() {
+            // Redirect to the specified URL
+            window.open('https://impartialreefham.com/u1nrdevki?key=c00db61769a06a896460c7ec8e068c7c', '_blank');
+            closeOnClickAd();
+        }
+
+        function showPropertyDetails(propertyId) {
+            const property = properties.find(p => p.id === propertyId);
+            if (!property) return;
+
+            const modal = document.getElementById('propertyModal');
+            const details = document.getElementById('propertyDetails');
+            
+            details.innerHTML = `
+                <h2 style="margin-bottom: 1.5rem; color: var(--text-primary); font-family: var(--font-display);">${property.title}</h2>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                    <div class="property-price" style="margin: 0;">${property.price}</div>
+                    <div class="property-badge">${property.type}</div>
+                </div>
+                
+                <div class="property-detail-image" style="background-image: url('${property.image}');"></div>
+                
+                <div class="property-detail-grid">
+                    ${property.bedrooms > 0 ? `
+                    <div class="property-detail-item">
+                        <span class="property-detail-icon">🛏️</span>
+                        <div class="property-detail-label">${property.bedrooms} Bedrooms</div>
+                    </div>` : ''}
+                    <div class="property-detail-item">
+                        <span class="property-detail-icon">🚿</span>
+                        <div class="property-detail-label">${property.bathrooms} Bathrooms</div>
+                    </div>
+                    <div class="property-detail-item">
+                        <span class="property-detail-icon">📐</span>
+                        <div class="property-detail-label">${property.sqft} sqft</div>
+                    </div>
+                    <div class="property-detail-item">
+                        <span class="property-detail-icon">🏠</span>
+                        <div class="property-detail-label">${property.category}</div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary); font-size: 1.4rem; font-weight: 700;">Description</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.8; font-size: 1.05rem;">${property.description}</p>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary); font-size: 1.4rem; font-weight: 700;">Location</h3>
+                    <p style="color: var(--text-secondary); font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem;">📍 ${property.location}</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <button class="btn-primary" onclick="contactAgent(${property.id})">Contact Agent</button>
+                    <button class="btn-secondary" onclick="scheduleViewing(${property.id})">Schedule Viewing</button>
+                </div>
+            `;
+            
+            modal.classList.add('show');
+        }
+
+        function contactAgent(propertyId) {
+            closeModal('propertyModal');
+            showSection('contact');
+            alert('Redirected to contact form. Our agent will contact you about this property!');
+        }
+
+        function scheduleViewing(propertyId) {
+            alert('Viewing scheduled! Our agent will contact you to confirm the appointment. (This is a demo feature)');
+        }
+
+        // Modal functions
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('show');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        // Auth functions
+        function showAuthModal(mode) {
+            currentAuthMode = mode;
+            const modal = document.getElementById('authModal');
+            const title = document.getElementById('authTitle');
+            const nameGroup = document.getElementById('nameGroup');
+            const confirmPasswordGroup = document.getElementById('confirmPasswordGroup');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            const switchText = document.getElementById('authSwitchText');
+            const switchLink = document.getElementById('authSwitchLink');
+
+            if (mode === 'login') {
+                title.textContent = 'Welcome Back';
+                nameGroup.style.display = 'none';
+                confirmPasswordGroup.style.display = 'none';
+                submitBtn.textContent = 'Sign In';
+                switchText.textContent = "Don't have an account?";
+                switchLink.textContent = 'Sign up';
+            } else {
+                title.textContent = 'Create Account';
+                nameGroup.style.display = 'block';
+                confirmPasswordGroup.style.display = 'block';
+                submitBtn.textContent = 'Sign Up';
+                switchText.textContent = 'Already have an account?';
+                switchLink.textContent = 'Sign in';
+            }
+
+            modal.classList.add('show');
+        }
+
+        function switchAuthMode() {
+            const newMode = currentAuthMode === 'login' ? 'signup' : 'login';
+            showAuthModal(newMode);
+        }
+
+        function handleAuthSubmit(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const fullName = document.getElementById('fullName').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (currentAuthMode === 'signup') {
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
+                }
+                // Save user to localStorage (simulation)
+                const userData = { name: fullName, email: email };
+                localStorage.setItem('realRentsUser', JSON.stringify(userData));
+                alert(`Account created successfully for ${fullName}! (This is a demo - no real account was created)`);
+            } else {
+                // Simulate login
+                const userData = { email: email };
+                localStorage.setItem('realRentsUser', JSON.stringify(userData));
+                alert(`Welcome back! Signed in as ${email} (This is a demo - no real authentication)`);
+            }
+
+            closeModal('authModal');
+            document.getElementById('authForm').reset();
+        }
+
+        function handleSocialLogin(provider) {
+            const userData = { email: `user@${provider}.com`, provider: provider };
+            localStorage.setItem('realRentsUser', JSON.stringify(userData));
+            alert(`${provider.charAt(0).toUpperCase() + provider.slice(1)} login successful! (This is a demo - no real authentication)`);
+            closeModal('authModal');
+        }
+
+        // Contact form
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            submitBtn.classList.add('loading');
+            
+            // Simulate form submission
+            setTimeout(() => {
+                alert('Message sent successfully! Our team will contact you soon. (This is a demo)');
+                event.target.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('loading');
+                
+                // Save contact to localStorage (simulation)
+                const contacts = JSON.parse(localStorage.getItem('realRentsContacts') || '[]');
+                contacts.push({
+                    timestamp: new Date().toISOString(),
+                    message: 'Contact form submitted'
+                });
+                localStorage.setItem('realRentsContacts', JSON.stringify(contacts));
+            }, 2000);
+        }
+
+        // Cookie consent
+        function acceptCookies() {
+            localStorage.setItem('cookieConsent', 'accepted');
+            document.getElementById('cookieConsent').classList.remove('show');
+        }
+
+        function declineCookies() {
+            localStorage.setItem('cookieConsent', 'declined');
+            document.getElementById('cookieConsent').classList.remove('show');
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.classList.remove('show');
+                }
+            });
+            
+            const adOverlay = document.getElementById('onclickAdOverlay');
+            if (event.target === adOverlay) {
+                // Don't close ad overlay by clicking outside during countdown
+                const timer = document.getElementById('adTimer');
+                if (timer.style.display === 'none') {
+                    closeOnClickAd();
+                }
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const openModal = document.querySelector('.modal.show');
+                if (openModal) {
+                    openModal.classList.remove('show');
+                }
+                
+                const adOverlay = document.getElementById('onclickAdOverlay');
+                if (adOverlay.classList.contains('show')) {
+                    const timer = document.getElementById('adTimer');
+                    if (timer.style.display === 'none') {
+                        closeOnClickAd();
+                    }
+                }
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe property cards for animation
+        setTimeout(() => {
+            document.querySelectorAll('.property-card').forEach(card => {
+                observer.observe(card);
+            });
+        }, 100);
+
+        // Error handling for images
+        document.addEventListener('error', function(event) {
+            if (event.target.tagName === 'IMG') {
+                event.target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+PC9zdmc+';
+            }
+        }, true);
+
+        // Performance optimization
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Debounced search
+        const debouncedSearch = debounce(searchProperties, 300);
+
+        // Add search on input
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchLocation');
+            if (searchInput) {
+                searchInput.addEventListener('input', debouncedSearch);
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96b83012d4ddd04d',t:'MTc1NDU4NDUzMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
